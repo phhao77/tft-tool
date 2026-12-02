@@ -1,0 +1,37 @@
+name: Tự động cập nhật Meta TFT
+
+on:
+  schedule:
+    # Tự chạy mỗi 6 tiếng (01:00, 07:00, 13:00, 19:00 giờ Việt Nam)
+    - cron: '0 0,6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Crawl dữ liệu meta mới nhất
+        run: python update.py
+
+      - name: Commit và push dữ liệu mới (nếu có thay đổi)
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore: tự động cập nhật dữ liệu meta TFT"
+            git push
+          else
+            echo "Không có thay đổi dữ liệu."
+          fi

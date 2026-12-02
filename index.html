@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFT Mùa 19 — Gợi ý đội hình</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟️</text></svg>">
+<style>
+:root{
+  --bg:#0d1017;--p:#151a25;--p2:#1d2433;--p3:#252e42;--b:#2c364d;
+  --t:#f1f5f9;--mut:#94a3b8;--ac:#fbbf24;--ok:#22c55e;--sky:#38bdf8;--bad:#f87171;--pri:#6366f1
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.45 'Segoe UI',system-ui,sans-serif}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--p);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.brand{font-size:17px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.brand span{font-size:12px;font-weight:600;color:var(--mut);background:var(--p2);padding:2px 8px;border-radius:12px;border:1px solid var(--b)}
+.top-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#msg{font-size:12px;color:var(--ac)}
+
+.wrap{display:grid;grid-template-columns:minmax(400px,45%) 1fr;gap:14px;padding:14px;height:calc(100vh - 53px)}
+.col{overflow:auto;padding-right:4px}
+.panel{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+h3{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+input.s,select.s{width:100%;background:var(--p2);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:9px 11px;font-size:14px;outline:none}
+input.s:focus,select.s:focus{border-color:var(--sky)}
+button{background:var(--p2);color:var(--t);border:1px solid var(--b);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:.12s}
+button:hover{border-color:var(--sky);background:var(--p3)}
+button.pri{background:var(--pri);border-color:#818cf8;color:#fff}button.pri:hover{background:#4f46e5}
+button.on{background:var(--ac);color:#111;border-color:var(--ac)}
+button.danger:hover{border-color:var(--bad);color:var(--bad)}
+
+.selbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:8px;background:var(--p2);border-radius:8px;border:1px solid var(--b);min-height:42px;align-items:center}
+.selpill{display:inline-flex;align-items:center;gap:5px;background:var(--p3);border:1px solid #475569;border-radius:20px;padding:3px 9px 3px 4px;font-size:12px;font-weight:600;cursor:pointer;user-select:none}
+.selpill img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.selpill .st{color:var(--ac)}
+.selpill .x{color:var(--mut);margin-left:2px;font-weight:700}.selpill .x:hover{color:var(--bad)}
+
+.tabs{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.tabs button{padding:5px 10px;font-size:12px}
+
+.grid{display:flex;flex-wrap:wrap;gap:7px}
+.u{position:relative;width:58px;text-align:center;cursor:pointer;font-size:11px;line-height:1.2;user-select:none}
+.u .im{width:56px;height:56px;margin:0 auto;border-radius:9px;border:2px solid #64748b;background:#1e293b center/cover;display:block;transition:.12s}
+.u.c1 .im{border-color:#94a3b8}.u.c2 .im{border-color:#22c55e}.u.c3 .im{border-color:#38bdf8}.u.c4 .im{border-color:#c084fc}.u.c5 .im{border-color:#fbbf24}.u.c7 .im{border-color:#f87171}
+.u:not(.sel) .im{opacity:.82}.u:hover .im{opacity:1;transform:translateY(-1px)}
+.u.sel .im{opacity:1;box-shadow:0 0 0 3px #fff}
+.u .st{position:absolute;top:-5px;left:0;right:0;color:#fde047;font-size:12px;text-shadow:0 1px 4px #000}
+.u .lk,.mini .lk{position:absolute;top:2px;right:2px;font-size:10px;background:rgba(15,23,42,.88);border-radius:4px;padding:0 2px;line-height:13px}
+.mini{position:relative;width:54px;text-align:center;font-size:11px;line-height:1.2}
+.u .nm{margin-top:3px;color:#e2e8f0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+.chip{border:1px solid var(--b);border-radius:16px;padding:4px 10px;cursor:pointer;background:var(--p2);font-size:12px;color:#e2e8f0;user-select:none}
+.chip:hover{border-color:var(--sky)}
+.chip.on{background:var(--pri);border-color:#818cf8;color:#fff;font-weight:600}
+
+.mytr{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:11px 13px;margin-bottom:12px}
+.mytr .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.mytr .cnt{font-weight:800;color:var(--sky);font-size:15px}
+
+.fbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cform{background:var(--p);border:1px solid var(--sky);border-radius:12px;padding:12px;margin-bottom:12px;display:none}
+.cform input,.cform select{margin-bottom:8px}
+
+.card{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+.card.first{border-color:var(--ok);box-shadow:0 0 0 1px rgba(34,197,94,.25)}
+.card.unlock{border-color:var(--sky);box-shadow:0 0 0 1px rgba(56,189,248,.22)}
+.card .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cname{font-size:16px;font-weight:800;color:#fff;margin-right:6px}
+.tier{display:inline-block;font-weight:900;font-size:12px;padding:2px 7px;border-radius:6px;margin-right:4px}
+.tS{background:#422006;color:#fde047;border:1px solid #eab308}
+.tA{background:#2e1065;color:#d8b4fe;border:1px solid #a855f7}
+.tB{background:#1e293b;color:#cbd5e1;border:1px solid #475569}
+.badge{font-size:11px;padding:2px 8px;border-radius:12px;background:var(--p2);color:#cbd5e1;border:1px solid var(--b);margin-left:4px}
+.pct{font-size:22px;font-weight:800;color:var(--ok)}
+
+.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 8px}
+.tb{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--p2);border:1px solid #3b4760;color:#e2e8f0;display:inline-flex;align-items:center;gap:4px}
+.tb b{color:#fff}
+.tb.lv1{background:#2d2218;border-color:#b4763c;color:#fbd3a8}
+.tb.lv2{background:#222c3a;border-color:#94a3b8;color:#f1f5f9}
+.tb.lv3{background:#362b10;border-color:#eab308;color:#fef08a}
+.tb.lv4{background:#2e1a47;border-color:#c084fc;color:#f3e8ff}
+.tb.near{opacity:.65;border-style:dashed}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mini{width:54px;text-align:center;font-size:11px;line-height:1.2}
+.mini .im{width:50px;height:50px;margin:0 auto;border-radius:8px;border:2px solid #475569;background:#1e293b center/cover;display:block}
+.mini.have .im{border-color:var(--ok);opacity:1}
+.mini:not(.have) .im{opacity:.62}
+.mini.carry .im{box-shadow:0 0 0 2px var(--ac)}
+.mini .its{display:flex;justify-content:center;gap:2px;margin-top:3px;min-height:16px}
+.mini .its img{width:16px;height:16px;border-radius:3px;border:1px solid #000}
+.mini .unm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:2px;color:#e2e8f0}
+
+.gear{margin-top:8px;padding-top:8px;border-top:1px dashed var(--b);display:flex;flex-direction:column;gap:5px}
+.gear-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gear-u{font-weight:700;font-size:13px;color:#cbd5e1;min-width:82px}.gear-u.cy{color:var(--ac)}.gear-u.art{color:#c084fc}
+.it-pill{display:inline-flex;align-items:center;gap:4px;background:var(--p2);border:1px solid var(--b);border-radius:6px;padding:2px 8px;font-size:12px;color:#f1f5f9}
+.it-pill img{width:16px;height:16px;border-radius:3px}
+.it-pill.have{border-color:var(--ok);background:#122b1e;color:#bbf7d0}
+.it-pill.art-on{border-color:#c084fc;background:#2a1742;color:#f3e8ff}
+.igrid{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:2px}
+.icard{position:relative;width:42px;height:42px;border-radius:7px;border:2px solid var(--b);background:var(--p2) center/cover;cursor:pointer;transition:.1s}
+.icard:hover{border-color:var(--sky);transform:translateY(-1px)}
+.icard.on{border-color:var(--ok);box-shadow:0 0 0 2px rgba(34,197,94,.45)}
+.icard.cat-taotac{border-color:#7e22ce}.icard.cat-taotac.on{border-color:#c084fc;box-shadow:0 0 0 2px rgba(192,132,252,.5)}
+.icard.cat-radiant{border-color:#ca8a04}
+.icard .q{position:absolute;bottom:-3px;right:-3px;background:var(--ok);color:#000;font-size:10px;font-weight:800;padding:0 4px;border-radius:8px;line-height:14px}
+.bisbox{background:linear-gradient(135deg,#171c2e,#1e1830);border:1px solid #6366f1;border-radius:12px;padding:11px 13px;margin-bottom:12px}
+.bisbox .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bisbox .ttl{font-weight:800;font-size:14px;color:#e0e7ff;display:flex;align-items:center;gap:7px}
+.bisbox .ttl img{width:26px;height:26px;border-radius:6px;border:1px solid var(--ac)}
+.btbl{width:100%;border-collapse:collapse;background:var(--p);border:1px solid var(--b);border-radius:12px;overflow:hidden}
+.btbl th{text-align:left;padding:9px 10px;font-size:12px;color:var(--mut);background:var(--p2);border-bottom:1px solid var(--b);font-weight:700}
+.btbl td{padding:7px 10px;border-bottom:1px solid #1e2638;vertical-align:middle}
+.btbl tr:hover td{background:#1a2130}
+.btbl .cu{display:flex;align-items:center;gap:9px;cursor:pointer}
+.btbl .cu img{width:36px;height:36px;border-radius:7px;border:2px solid #475569;object-fit:cover;flex-shrink:0}
+.btbl .cu.c1 img{border-color:#94a3b8}.btbl .cu.c2 img{border-color:#22c55e}.btbl .cu.c3 img{border-color:#38bdf8}.btbl .cu.c4 img{border-color:#c084fc}.btbl .cu.c5 img{border-color:#fbbf24}.btbl .cu.c7 img{border-color:#f87171}
+.btbl .irow{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.btbl .iico{width:28px;height:28px;border-radius:50%;border:2px solid #334155;object-fit:cover;background:#111}
+.btbl .iico.have{border-color:var(--ok);box-shadow:0 0 0 2px rgba(34,197,94,.4)}
+.btbl .iico.art{border-color:#9333ea}.btbl .iico.art.have{border-color:#d8b4fe;box-shadow:0 0 0 2px rgba(192,132,252,.5)}
+
+.cond{margin:7px 0;padding:6px 10px;border-radius:7px;background:#0f2238;border-left:3px solid var(--sky);font-size:13px;color:#bae6fd}
+.note{font-size:12px;color:#cbd5e1;margin-top:6px;line-height:1.45}
+.foot{margin-top:8px;font-size:12px;color:var(--mut)}
+.foot b{color:#e2e8f0}
+.mut{color:var(--mut)}
+@media(max-width:960px){.wrap{grid-template-columns:1fr;height:auto}}
+</style></head><body>
+
+<div class="topbar">
+  <div class="brand">♟️ TFT Mùa 19 <span id="info">Đang tải...</span></div>
+  <div class="top-act">
+    <span id="msg"></span>
+    <a id="btnActions" href="https://github.com/phhao77/tft-tool/actions/workflows/update-meta.yml" target="_blank" rel="noopener" style="display:none;text-decoration:none"><button title="Mở GitHub Actions để chạy cào meta mới ngay lập tức">⚡ Crawl ngay</button></a>
+    <button class="pri" id="btnUpd" onclick="upd('all')">⟳ Cập nhật meta</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="col">
+    <div class="panel">
+      <h3><span>Tướng đang có <span class="mut" id="cnt" style="margin-left:6px;font-weight:500"></span></span><span style="display:flex;gap:6px"><button style="padding:4px 9px;font-size:12px" title="Copy mã Team Planner của bàn đang chọn dán vào game" onclick="copyBoard(this)">📋 Copy bàn</button><button class="danger" style="padding:4px 10px;font-size:12px" onclick="resetAll()">↺ Reset ván mới</button></span></h3>
+      <div class="selbar" id="selbar"></div>
+      <input class="s" id="q" placeholder="Gõ tên tướng hoặc tộc hệ → Enter để thêm (click: +★, chuột phải: xoá)" oninput="renderPicker()" onkeydown="if(event.key=='Enter')quickAdd()">
+      <div class="tabs" id="costTabs"></div>
+      <div class="grid" id="champs"></div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" style="margin-top:0">
+        <button id="tabItem" class="on" onclick="setSub('item')">Trang bị & Tạo tác (<span id="itemCnt">0</span>)</button>
+        <button id="tabEmb" onclick="setSub('emb')">Ấn (<span id="embCnt">0</span>)</button>
+        <button id="tabAug" onclick="setSub('aug')">Lõi (<span id="augCnt">0</span>)</button>
+      </div>
+      <div id="boxItem">
+        <div class="selbar" id="selItems" style="margin-bottom:8px;min-height:36px"></div>
+        <div class="tabs" id="itemCats" style="margin:0 0 8px"></div>
+        <input class="s" id="qi" placeholder="Tìm trang bị / đồ tạo tác..." oninput="renderItems()" style="margin-bottom:8px">
+        <div class="igrid" id="items"></div>
+      </div>
+      <div id="boxEmb" style="display:none"><div class="grid" id="emb"></div></div>
+      <div id="boxAug" style="display:none">
+        <input class="s" id="qa" placeholder="Gõ tên lõi nâng cấp..." oninput="renderAugs()" style="margin-bottom:8px">
+        <div class="grid" id="augs"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col" id="right"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), norm=s=>(s||'').toLowerCase().replace(/[^0-9a-zà-ỹ]/g,'');
+const IS_LOCAL=['localhost','127.0.0.1'].includes(location.hostname);
+let D={set:{champions:[],traits:[],augments:[],items:[]},comps:[],custom:[],meta:{}}, S=load(), costF='all', viewF='all', subTab='item', itemCat='craftable', showForm=false, focusChamp='', champQ='', champCostF='all', champOwnOnly=false, artQ='', artRoleF='all', unlockQ='';
+
+function load(){
+  try{return Object.assign({units:{},emb:[],augs:[],items:{},ban:[]},JSON.parse(localStorage.tft||'{}'))}
+  catch(e){return {units:{},emb:[],augs:[],items:{},ban:[]}}
+}
+function save(){localStorage.tft=JSON.stringify(S)}
+
+function loadLocalCustom(fallback){
+  try{
+    const raw=localStorage.getItem('tft_custom');
+    if(raw!==null)return JSON.parse(raw);
+  }catch(e){}
+  return Array.isArray(fallback)?fallback:[];
+}
+function saveLocalCustom(items){
+  try{localStorage.setItem('tft_custom',JSON.stringify(items))}catch(e){}
+}
+
+async function fetchJson(url,fallback){
+  try{
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok)return fallback;
+    return await res.json();
+  }catch(e){return fallback}
+}
+
+async function init(){
+  if(!IS_LOCAL){
+    $('btnUpd').textContent='⟳ Tải lại meta';
+    $('btnActions').style.display='inline-block';
+  }
+  const q='?t='+Date.now();
+  const [setData,comps,customDef,meta]=await Promise.all([
+    fetchJson('./data/set.json'+q,{champions:[],traits:[],augments:[],items:[]}),
+    fetchJson('./data/comps.json'+q,[]),
+    fetchJson('./data/custom.json'+q,[]),
+    fetchJson('./data/meta.json'+q,{})
+  ]);
+  D={set:setData,comps,custom:IS_LOCAL?customDef:loadLocalCustom(customDef),meta};
+  D.custom=D.custom||[];
+  D.set.items=D.set.items||[];
+  S.items=S.items||{};
+  $('info').textContent=D.meta.updated
+    ? `${D.comps.length} đội meta · ${D.custom.length} mở khóa · cập nhật ${D.meta.updated}`
+    : 'Chưa có dữ liệu — bấm Cập nhật meta';
+  renderPicker();renderItems();renderEmb();renderAugs();advise();
+}
+
+async function upd(w){
+  if(!IS_LOCAL){
+    $('msg').textContent='Đang tải dữ liệu mới nhất...';
+    await init();
+    $('msg').textContent='Đã tải dữ liệu mới nhất!';
+    setTimeout(()=>{if($('msg').textContent=='Đã tải dữ liệu mới nhất!')$('msg').textContent=''},3000);
+    return;
+  }
+  $('msg').textContent='Đang cập nhật...';
+  try{
+    const r=await (await fetch('/api/update-'+w)).json();
+    $('msg').textContent=r.error?r.error:'Đã cập nhật xong!';
+  }catch(e){$('msg').textContent='Lỗi mạng'}
+  await init();
+}
+
+function resetAll(){S={units:{},emb:[],augs:[],items:{},ban:[]};focusChamp='';save();init()}
+function buildCode(units){
+  const slots=units.map(u=>(info(u)||{}).planner_id).filter(Boolean).slice(0,10);
+  if(!slots.length)return '';
+  return '02'+slots.join('')+'000'.repeat(10-slots.length)+'TFTSet'+(D.set.set||'19');
+}
+function copyBoard(btn){
+  const us=Object.keys(S.units);
+  if(!us.length)return alert('Chọn ít nhất 1 tướng trước nhé!');
+  const code=buildCode(us);
+  copyCode(code||us.join(', '),btn);
+}
+function banComp(name){S.ban=S.ban||[];if(!S.ban.includes(name))S.ban.push(name);save();advise()}
+function unbanAll(){S.ban=[];save();advise()}
+function setSub(t){
+  subTab=t;
+  $('boxItem').style.display=t=='item'?'block':'none';
+  $('boxEmb').style.display=t=='emb'?'block':'none';
+  $('boxAug').style.display=t=='aug'?'block':'none';
+  $('tabItem').className=t=='item'?'on':'';
+  $('tabEmb').className=t=='emb'?'on':'';
+  $('tabAug').className=t=='aug'?'on':'';
+}
+
+const icon=c=>c.icon?c.icon.replace('load_tuong','icon_tuong').replace('.webp','.png'):'';
+const info=n=>D.set.champions.find(c=>norm(c.name)==norm(n))||{cost:2,traits:[],name:n,icon:'',role:''};
+const itemByName=n=>(D.set.items||[]).find(i=>norm(i.name)==norm(n));
+const itemIcon=(n,compIcons)=>((compIcons||{})[n])||(itemByName(n)||{}).icon||'';
+
+function renderSelectedBar(){
+  const keys=Object.keys(S.units);
+  if(!keys.length){
+    $('selbar').innerHTML='<span class="mut" style="font-size:12px">Chưa chọn tướng nào — bấm tướng bên dưới hoặc gõ tên rồi Enter</span>';
+    return;
+  }
+  $('selbar').replaceChildren(...keys.map(name=>{
+    const c=info(name), n=S.units[name];
+    const p=document.createElement('span');
+    p.className='selpill';
+    p.title='Click: xem đồ tối ưu & tăng sao · Bấm ×: xoá';
+    p.innerHTML=`<img src="${icon(c)}" alt=""><span>${name}</span><span class="st">${'★'.repeat(n)}</span><span class="x">×</span>`;
+    p.onclick=ev=>{
+      if(ev.target.classList.contains('x')){delete S.units[name];if(focusChamp==name)focusChamp='';}
+      else{S.units[name]=n>=3?1:n+1;focusChamp=name;}
+      save();renderPicker();advise();
+    };
+    return p;
+  }));
+}
+
+function renderPicker(){
+  renderSelectedBar();
+  const q=norm($('q').value), cs=[...new Set(D.set.champions.map(c=>c.cost))].sort((a,b)=>a-b);
+  $('costTabs').replaceChildren(...['all',...cs].map(c=>{
+    const b=document.createElement('button');
+    b.textContent=c=='all'?'Tất cả':c+' vàng';
+    if(costF==c)b.className='on';
+    b.onclick=()=>{costF=c;renderPicker()};
+    return b;
+  }));
+  const list=D.set.champions
+    .filter(c=>(costF=='all'||c.cost==costF)&&(!q||norm(c.name).includes(q)||c.traits.some(t=>norm(t).includes(q))))
+    .sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name));
+  $('champs').replaceChildren(...list.map(c=>{
+    const e=document.createElement('div'), n=S.units[c.name]||0;
+    e.className=`u c${c.cost}${n?' sel':''}`;
+    e.title=c.name+' ('+c.cost+' vàng · '+(c.role||'')+') — '+c.traits.join(', ')+(c.unlock?'\n🔒 Mở khóa: '+c.unlock:'');
+    e.innerHTML=`<span class="im" style="background-image:url('${icon(c)}')"></span>${c.unlock?'<span class="lk" title="Mở khóa: '+c.unlock.replace(/"/g,'&quot;')+'">🔒</span>':''}<div class="st">${n?'★'.repeat(n):''}</div><div class="nm">${c.name}</div>`;
+    e.onclick=()=>{S.units[c.name]=n>=3?3:n+1;focusChamp=c.name;save();renderPicker();advise()};
+    e.oncontextmenu=ev=>{ev.preventDefault();delete S.units[c.name];if(focusChamp==c.name)focusChamp='';save();renderPicker();advise()};
+    return e;
+  }));
+  const cnt=Object.keys(S.units).length;
+  $('cnt').textContent=cnt?`${cnt} tướng`:'';
+}
+
+function quickAdd(){
+  const q=norm($('q').value);if(!q)return;
+  const c=D.set.champions.find(c=>norm(c.name)==q)
+    ||D.set.champions.find(c=>norm(c.name).startsWith(q))
+    ||D.set.champions.find(c=>norm(c.name).includes(q));
+  if(c){S.units[c.name]=Math.min(3,(S.units[c.name]||0)+1);focusChamp=c.name;save();$('q').value='';renderPicker();advise()}
+}
+
+function renderItems(){
+  const own=S.items||{};
+  const total=Object.values(own).reduce((a,b)=>a+b,0);
+  $('itemCnt').textContent=total;
+  const selKeys=Object.keys(own).filter(k=>own[k]>0);
+  if(!selKeys.length){
+    $('selItems').innerHTML='<span class="mut" style="font-size:12px">Chọn đồ đang có (click: +1, chuột phải: xoá)</span>';
+  }else{
+    $('selItems').replaceChildren(...selKeys.map(name=>{
+      const it=itemByName(name)||{icon:'',cat:''};
+      const p=document.createElement('span');
+      p.className='selpill';
+      p.style.borderColor=it.cat=='taotac'?'#c084fc':(it.cat=='radiant'?'#eab308':'#22c55e');
+      p.innerHTML=`${it.icon?`<img src="${it.icon}" alt="">`:''}<span>${name}${own[name]>1?' ×'+own[name]:''}</span><span class="x">×</span>`;
+      p.onclick=()=>{delete S.items[name];save();renderItems();advise()};
+      return p;
+    }));
+  }
+  const cats=[['craftable','Thường'],['taotac','⚡ Tạo Tác'],['component','Mảnh'],['radiant','✨ Ánh Sáng']];
+  $('itemCats').replaceChildren(...cats.map(([k,lb])=>{
+    const b=document.createElement('button');b.textContent=lb;if(itemCat==k)b.className='on';
+    b.onclick=()=>{itemCat=k;renderItems()};return b;
+  }));
+  const q=norm($('qi').value);
+  const list=(D.set.items||[]).filter(i=>(q?(i.cat!='emblem'&&norm(i.name).includes(q)):i.cat==itemCat));
+  $('items').replaceChildren(...list.map(i=>{
+    const e=document.createElement('div'), qn=own[i.name]||0;
+    e.className=`icard cat-${i.cat}${qn?' on':''}`;
+    e.style.backgroundImage=`url('${i.icon}')`;
+    e.title=`${i.name}${i.stats?' ('+i.stats+')':''}\n${i.desc}`;
+    if(qn>1)e.innerHTML=`<span class="q">×${qn}</span>`;
+    e.onclick=()=>{S.items[i.name]=(S.items[i.name]||0)+1;save();renderItems();advise()};
+    e.oncontextmenu=ev=>{ev.preventDefault();delete S.items[i.name];save();renderItems();advise()};
+    return e;
+  }));
+}
+
+function renderEmb(){
+  $('embCnt').textContent=S.emb.length;
+  $('emb').replaceChildren(...D.set.traits.map(t=>{
+    const e=document.createElement('span');
+    e.className='chip'+(S.emb.includes(t.name)?' on':'');
+    e.textContent=t.name;
+    e.onclick=()=>{
+      const i=S.emb.indexOf(t.name);
+      i<0?S.emb.push(t.name):S.emb.splice(i,1);
+      save();renderEmb();advise();
+    };
+    return e;
+  }));
+}
+
+function renderAugs(){
+  $('augCnt').textContent=S.augs.length;
+  const q=norm($('qa').value);
+  const as=D.set.augments.filter(a=>S.augs.includes(a.name)||(q&&norm(a.name).includes(q))).slice(0,40);
+  $('augs').replaceChildren(...as.map(a=>{
+    const e=document.createElement('span');
+    e.className='chip'+(S.augs.includes(a.name)?' on':'');
+    e.textContent=a.name;e.title=a.desc;
+    e.onclick=()=>{
+      const i=S.augs.indexOf(a.name);
+      i<0?S.augs.push(a.name):S.augs.splice(i,1);
+      save();renderAugs();advise();
+    };
+    return e;
+  }));
+}
+
+// ---------- ĐỒ TỐI ƯU & TẠO TÁC THEO TƯỚNG ----------
+function champRoleTags(c){
+  const r=(c.role||'').toLowerCase(), t=[];
+  if(r.includes('đỡ đòn'))t.push('tank');
+  if(r.includes('đấu sĩ'))t.push('fighter');
+  if(r.includes('vật lý'))t.push('ad');
+  if(r.includes('phép'))t.push('ap');
+  if(r.includes('sát thủ')){t.push('fighter');if(!t.includes('ad')&&!t.includes('ap'))t.push('ad')}
+  if(r.includes('hỗn hợp'))t.push('ad','ap');
+  return t.length?t:['ad','ap'];
+}
+function craftableFromOwned(){
+  const own=S.items||{}, compCnt={};
+  for(const [nm,qn] of Object.entries(own)){
+    const it=itemByName(nm);
+    if(it&&it.cat=='component'&&qn>0)compCnt[it.id]=(compCnt[it.id]||0)+qn;
+  }
+  const can=new Set();
+  for(const it of (D.set.items||[])){
+    if(it.cat!='craftable'||!it.comp||it.comp.length!=2)continue;
+    const [a,b]=it.comp;
+    if(a==b?(compCnt[a]>=2):(compCnt[a]>=1&&compCnt[b]>=1))can.add(norm(it.name));
+  }
+  return can;
+}
+function ownedItemState(){
+  const own=S.items||{}, haveNorm=new Set(), arts=[], craft=craftableFromOwned();
+  for(const [nm,qn] of Object.entries(own)){
+    if(!qn)continue;
+    haveNorm.add(norm(nm));
+    const it=itemByName(nm);
+    if(it&&it.cat=='taotac')arts.push(it);
+    if(it&&it.cat=='radiant')haveNorm.add(norm(nm.replace(/ánh sáng/i,'')));
+  }
+  return {haveNorm,craft,arts};
+}
+function champBIS(name){
+  const k=norm(name), cnt={};
+  for(const c of [...(D.comps||[]),...(D.custom||[])]){
+    for(const [u,its] of Object.entries(c.items||{})){
+      if(norm(u)!=k)continue;
+      for(const it of its){
+        const bi=itemByName(it);
+        const key=bi?bi.name:it;
+        cnt[key]=(cnt[key]||0)+((c.carry||[]).some(x=>norm(x)==k)?2:1);
+      }
+    }
+  }
+  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n])=>n);
+}
+function champArtifacts(name,lim=5){
+  const c=info(name), tags=champRoleTags(c), {arts:ownArts}=ownedItemState();
+  const ownSet=new Set(ownArts.map(a=>a.name));
+  const list=(D.set.items||[]).filter(i=>i.cat=='taotac').map(i=>{
+    const hit=tags.filter(t=>(i.fits||[]).includes(t)).length;
+    const exact=tags[0]&&(i.fits||[]).includes(tags[0])?1.5:0;
+    const bonus=ownSet.has(i.name)?5:0;
+    return {it:i,sc:hit*2+exact+bonus-(i.fits||[]).length*0.2};
+  }).filter(x=>x.sc>1).sort((a,b)=>b.sc-a.sc).slice(0,lim);
+  return list.map(x=>x.it);
+}
+function setFocusChamp(n){focusChamp=n;advise()}
+
+// ---------- CHẤM ĐIỂM & GỢI Ý ----------
+const TW={S:1.25,A:1.1,B:1,C:.85};
+function scoreComp(c){
+  const own=S.units, ownN=new Set(Object.keys(own).map(norm));
+  const {haveNorm,craft,arts}=ownedItemState();
+  let w=0,tot=0,have=[],miss=[];
+  for(const u of c.units){
+    const cost=info(u).cost||2, wt=cost+((c.carry||[]).includes(u)?3:0)+1;
+    tot+=wt;
+    const n=own[Object.keys(own).find(k=>norm(k)==norm(u))]||0;
+    if(n){w+=wt*(n==1?.85:1);have.push(u)}else miss.push(u);
+  }
+  let s=tot?w/tot*68:0;
+  s+=(c.carry||[]).filter(u=>ownN.has(norm(u))).length*8;
+  const ct=new Set();c.units.forEach(u=>info(u).traits.forEach(t=>ct.add(t)));
+  s+=S.emb.filter(t=>ct.has(t)).length*8;
+  s+=(c.augments||[]).filter(a=>S.augs.some(x=>norm(x)==norm(a))).length*8;
+  // chấm điểm khớp trang bị thường + mảnh ghép được
+  let itHit=0;
+  for(const [u,its] of Object.entries(c.items||{})){
+    const isCy=(c.carry||[]).includes(u);
+    for(const it of its){
+      const nk=norm(it);
+      if(haveNorm.has(nk))itHit+=isCy?11:7;
+      else if(craft.has(nk))itHit+=isCy?7:4;
+    }
+  }
+  s+=Math.min(30,itHit);
+  // chấm điểm khớp Đồ Tạo Tác đang có với Carry / Tank của đội
+  const artMatches=[];
+  if(arts.length){
+    const targets=[...(c.carry||[]),...c.units.filter(u=>!(c.carry||[]).includes(u))].slice(0,4);
+    for(const a of arts){
+      const bestU=targets.find(u=>champRoleTags(info(u)).some(t=>(a.fits||[]).includes(t)));
+      if(bestU){
+        s+=(c.carry||[]).includes(bestU)?11:6;
+        artMatches.push({item:a,unit:bestU});
+      }
+    }
+  }
+  s*=TW[c.tier]||1;
+  return {c,score:s,pct:Math.min(99,Math.round(s)),have,miss,artMatches};
+}
+
+function compTraits(c){
+  const cnt={};
+  for(const u of c.units){for(const t of info(u).traits)cnt[t]=(cnt[t]||0)+1}
+  for(const it of Object.values(c.items||{}).flat()){
+    if(/^ấn\s+/i.test(it)){
+      const tk=norm(it.replace(/^ấn\s+/i,''));
+      const tr=D.set.traits.find(x=>norm(x.name)==tk||norm(x.name).includes(tk)||tk.includes(norm(x.name)));
+      if(tr)cnt[tr.name]=(cnt[tr.name]||0)+1;
+    }
+  }
+  const out=[];
+  for(const [name,n] of Object.entries(cnt)){
+    const tr=D.set.traits.find(x=>norm(x.name)==norm(name));
+    const bps=(tr&&tr.breakpoints&&tr.breakpoints.length)?tr.breakpoints:[2];
+    let idx=-1;for(let i=0;i<bps.length;i++)if(n>=bps[i])idx=i;
+    if(idx<0)continue;
+    const lv=bps.length==1?3:(idx==bps.length-1?(bps.length>=3?4:3):Math.min(3,idx+1));
+    out.push({name,n,lv,bps});
+  }
+  return out.sort((a,b)=>b.lv-a.lv||b.n-a.n||a.name.localeCompare(b.name));
+}
+
+function myTraits(){
+  const cnt={};
+  for(const u of Object.keys(S.units)){for(const t of info(u).traits)cnt[t]=(cnt[t]||0)+1}
+  for(const t of S.emb)cnt[t]=(cnt[t]||0)+1;
+  const active=[],near=[];
+  for(const [name,n] of Object.entries(cnt)){
+    const tr=D.set.traits.find(x=>norm(x.name)==norm(name));
+    const bps=(tr&&tr.breakpoints&&tr.breakpoints.length)?tr.breakpoints:[2];
+    let idx=-1;for(let i=0;i<bps.length;i++)if(n>=bps[i])idx=i;
+    if(idx>=0){
+      const lv=bps.length==1?3:(idx==bps.length-1?(bps.length>=3?4:3):Math.min(3,idx+1));
+      active.push({name,n,lv,bps});
+    }else if(n==bps[0]-1){near.push({name,n,need:bps[0]})}
+  }
+  active.sort((a,b)=>b.lv-a.lv||b.n-a.n||a.name.localeCompare(b.name));
+  return {active,near};
+}
+
+function compGear(c,artMatches){
+  const items=c.items||{}, icons=c.item_icons||{};
+  const {haveNorm,craft,arts:ownArts}=ownedItemState();
+  const ownArtSet=new Set(ownArts.map(a=>a.name));
+  const order=[...new Set([...(c.carry||[]),...Object.keys(items)])].filter(u=>(items[u]||[]).length);
+  const rows=order.map(u=>{
+    const isCy=(c.carry||[]).includes(u);
+    const pills=items[u].map(it=>{
+      const ic=itemIcon(it,icons), nk=norm(it);
+      const cls=haveNorm.has(nk)?'have':(craft.has(nk)?'have':'');
+      const tip=haveNorm.has(nk)?'Đang có!':(craft.has(nk)?'Ghép được ngay từ mảnh!':'');
+      return `<span class="it-pill ${cls}" title="${tip}">${ic?`<img src="${ic}" alt="">`:''}${it}</span>`;
+    }).join('');
+    return `<div class="gear-row"><span class="gear-u ${isCy?'cy':''}" style="cursor:pointer" onclick="setFocusChamp('${u.replace(/'/g,"\\'")}')" title="Bấm xem đồ tối ưu & tạo tác">${isCy?'★ ':''}${u}</span>${pills}</div>`;
+  });
+  // gợi ý Đồ Tạo Tác cho Carry chính của đội
+  const mainCy=(c.carry||[])[0]||c.units[0];
+  if(mainCy&&(D.set.items||[]).some(i=>i.cat=='taotac')){
+    const suggArts=champArtifacts(mainCy,4);
+    if(suggArts.length){
+      const apills=suggArts.map(a=>`<span class="it-pill ${ownArtSet.has(a.name)?'art-on':''}" title="${a.name}${a.stats?' ('+a.stats+')':''}\n${a.desc}">${a.icon?`<img src="${a.icon}" alt="">`:''}${a.name}</span>`).join('');
+      rows.push(`<div class="gear-row"><span class="gear-u art">⚡ Tạo tác</span>${apills}</div>`);
+    }
+  }
+  if(artMatches&&artMatches.length){
+    const mpills=artMatches.map(m=>`<span class="it-pill art-on" title="${m.item.desc}">${m.item.icon?`<img src="${m.item.icon}" alt="">`:''}${m.item.name} → <b>${m.unit}</b></span>`).join('');
+    rows.unshift(`<div class="gear-row"><span class="gear-u art">⚡ Có sẵn</span>${mpills}</div>`);
+  }
+  return rows.length?`<div class="gear">${rows.join('')}</div>`:'';
+}
+
+function renderBisBox(){
+  if(!focusChamp)return '';
+  const c=info(focusChamp), bis=champBIS(focusChamp), arts=champArtifacts(focusChamp,5);
+  const {haveNorm,craft,arts:ownArts}=ownedItemState();
+  const ownArtSet=new Set(ownArts.map(a=>a.name));
+  const bisHtml=bis.length
+    ? bis.map(n=>{const ic=itemIcon(n);const cls=(haveNorm.has(norm(n))||craft.has(norm(n)))?'have':'';return `<span class="it-pill ${cls}">${ic?`<img src="${ic}" alt="">`:''}${n}</span>`}).join('')
+    : '<span class="mut">Chưa có trong đội meta — xem gợi ý Tạo tác theo vai trò bên dưới</span>';
+  const artHtml=arts.length
+    ? arts.map(a=>`<span class="it-pill ${ownArtSet.has(a.name)?'art-on':''}" title="${a.name}${a.stats?' ('+a.stats+')':''}\n${a.desc}">${a.icon?`<img src="${a.icon}" alt="">`:''}${a.name}</span>`).join('')
+    : '<span class="mut">Bấm Cập nhật meta để tải danh sách Đồ Tạo Tác</span>';
+  return `<div class="bisbox">
+    <div class="top">
+      <div class="ttl"><img src="${icon(c)}" alt=""><span>🧰 Đồ tối ưu & Tạo tác: ${c.name}</span><span class="badge">${c.role||'Tướng'}</span></div>
+      <button style="padding:2px 8px;font-size:12px" onclick="setFocusChamp('')">Đóng</button>
+    </div>
+    ${c.unlock?`<div class="cond" style="margin:4px 0 6px">🔒 <b>Điều kiện mở khóa:</b> ${c.unlock}</div>`:''}
+    <div class="gear" style="margin-top:4px;padding-top:6px">
+      <div class="gear-row"><span class="gear-u cy">★ Tối ưu</span>${bisHtml}</div>
+      <div class="gear-row"><span class="gear-u art">⚡ Tạo tác</span>${artHtml}</div>
+    </div>
+  </div>`;
+}
+
+function copyCode(txt,btn){
+  const done=()=>{const old=btn.textContent;btn.textContent='✓ Đã copy!';btn.classList.add('on');setTimeout(()=>{btn.textContent=old;btn.classList.remove('on')},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+  }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();cb();
+}
+function setView(v){viewF=v;advise()}
+function toggleForm(){showForm=!showForm;advise()}
+
+async function persistCustom(){
+  saveLocalCustom(D.custom);
+  if(IS_LOCAL){
+    try{await fetch('/api/custom',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(D.custom)})}catch(e){}
+  }
+}
+
+async function saveCustom(){
+  const name=$('cf_name').value.trim();if(!name)return alert('Nhập tên bài trước nhé!');
+  const units=Object.keys(S.units);if(!units.length)return alert('Chọn ít nhất 1 tướng trên bàn bên trái trước!');
+  const kind=$('cf_kind').value, cond=$('cf_cond').value.trim(), note=$('cf_note').value.trim(), code=($('cf_code')?$('cf_code').value.trim():'');
+  const trs=myTraits().active.length;
+  const item={name,kind,condition:cond,tier:'S',units,carry:units.slice(0,2),items:{},code,
+    tags:[kind=='unlock'?'Mở khóa':(kind=='traits'?'Kích hệ':'Bài tủ'),...(trs?[trs+' hệ']:[])],source:'bài tủ',note};
+  D.custom.unshift(item);
+  await persistCustom();
+  showForm=false;viewF='custom';await init();
+}
+
+async function delCustom(idx){
+  if(!confirm('Xoá bài tủ này?'))return;
+  D.custom.splice(idx,1);
+  await persistCustom();
+  await init();
+}
+
+function champTier(name){
+  const k=norm(name);let sc=0;
+  for(const c of (D.comps||[])){
+    if(!c.units.some(u=>norm(u)==k))continue;
+    const isCy=(c.carry||[]).some(u=>norm(u)==k);
+    const w=c.tier=='S'?3:(c.tier=='A'?2:1);
+    sc+=w*(isCy?2.5:1);
+  }
+  return {sc,tier:sc>=8?'S':(sc>=3?'A':'B')};
+}
+function champFallbackItems(name){
+  const tags=champRoleTags(info(name));
+  return (D.set.items||[]).filter(i=>i.cat=='craftable'&&tags.some(t=>(i.fits||[]).includes(t))).slice(0,5).map(i=>i.name);
+}
+function renderChampTable(){
+  const {haveNorm,craft,arts:ownArts}=ownedItemState();
+  const ownArtSet=new Set(ownArts.map(a=>a.name));
+  const ownUnits=new Set(Object.keys(S.units).map(norm));
+  const cs=[...new Set(D.set.champions.map(c=>c.cost))].sort((a,b)=>a-b);
+  const q=norm(champQ);
+  const list=D.set.champions
+    .filter(c=>(!champOwnOnly||ownUnits.has(norm(c.name)))&&(champCostF=='all'||c.cost==champCostF)&&(!q||norm(c.name).includes(q)||c.traits.some(t=>norm(t).includes(q))))
+    .map(c=>({c,t:champTier(c.name)}))
+    .sort((a,b)=>b.t.sc-a.t.sc||b.c.cost-a.c.cost||a.c.name.localeCompare(b.c.name));
+  let h=`<div class="panel" style="padding:10px;margin-bottom:10px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+      <input id="cq" class="s" style="flex:1;min-width:180px" value="${champQ.replace(/"/g,'&quot;')}" placeholder="Tìm tướng hoặc tộc hệ..." oninput="champQ=this.value;advise(true)">
+      <button class="${champOwnOnly?'on':''}" onclick="champOwnOnly=!champOwnOnly;advise()">Chỉ tướng đang có (${ownUnits.size})</button>
+    </div>
+    <div class="tabs" style="margin:0">
+      ${['all',...cs].map(c=>`<button class="${champCostF==c?'on':''}" onclick="champCostF='${c}';advise()">${c=='all'?'Tất cả':c+' vàng'}</button>`).join('')}
+    </div>
+  </div>`;
+  h+=`<table class="btbl"><thead><tr><th>Tướng</th><th style="width:58px;text-align:center">Bậc</th><th>Trang Bị Tối Ưu</th><th>⚡ Tạo Tác Gợi Ý</th></tr></thead><tbody>`;
+  h+=list.map(({c,t})=>{
+    let bis=champBIS(c.name);
+    if(!bis.length)bis=champFallbackItems(c.name);
+    const arts=champArtifacts(c.name,4);
+    const bisHtml=bis.map(n=>{
+      const it=itemByName(n)||{name:n,icon:itemIcon(n),stats:'',desc:''};
+      const on=haveNorm.has(norm(n))||craft.has(norm(n));
+      return it.icon?`<img class="iico ${on?'have':''}" src="${it.icon}" title="${it.name}${it.stats?' ('+it.stats+')':''}${on?' — Đang có/Ghép được!':''}\n${it.desc||''}" alt="${it.name}">`:`<span class="badge">${n}</span>`;
+    }).join('');
+    const artHtml=arts.map(a=>{
+      const on=ownArtSet.has(a.name);
+      return `<img class="iico art ${on?'have':''}" src="${a.icon}" title="⚡ ${a.name}${a.stats?' ('+a.stats+')':''}\n${a.desc}" alt="${a.name}">`;
+    }).join('');
+    return `<tr>
+      <td><div class="cu c${c.cost}" onclick="setFocusChamp('${c.name.replace(/'/g,"\\'")}')" title="Bấm xem chi tiết đồ">
+        <img src="${icon(c)}" alt=""><div><div style="font-weight:700;color:#fff">${c.name} <span class="mut" style="font-size:11px;font-weight:500">${c.cost}💰</span></div>
+        <div class="mut" style="font-size:11px">${c.role||''} · ${c.traits.join(', ')}</div></div></div></td>
+      <td style="text-align:center"><span class="tier t${t.tier}" style="margin:0">${t.tier}</span></td>
+      <td><div class="irow">${bisHtml}</div></td>
+      <td><div class="irow">${artHtml}</div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="4" class="mut" style="text-align:center;padding:16px">Không tìm thấy tướng nào</td></tr>';
+  return h+'</tbody></table>';
+}
+
+function artifactChamps(art,lim=6){
+  const fits=art.fits||[];
+  return D.set.champions
+    .map(c=>{
+      const tags=champRoleTags(c);
+      const hit=tags.filter(t=>fits.includes(t)).length;
+      const exact=tags[0]&&fits.includes(tags[0])?2:0;
+      const t=champTier(c.name);
+      return {c,sc:hit*3+exact+Math.min(6,t.sc*0.4)+(c.cost>=4?1.2:0)};
+    })
+    .filter(x=>x.sc>3)
+    .sort((a,b)=>b.sc-a.sc||b.c.cost-a.c.cost)
+    .slice(0,lim)
+    .map(x=>x.c);
+}
+function toggleArtOwned(name){
+  S.items=S.items||{};
+  if(S.items[name])delete S.items[name]; else S.items[name]=1;
+  save();renderItems();advise();
+}
+function renderArtTable(){
+  const own=S.items||{}, q=norm(artQ);
+  const arts=(D.set.items||[]).filter(i=>i.cat=='taotac')
+    .filter(i=>(artRoleF=='all'||(i.fits||[]).includes(artRoleF))&&(!q||norm(i.name).includes(q)||norm(i.desc).includes(q)))
+    .sort((a,b)=>(own[b.name]?1:0)-(own[a.name]?1:0)||a.name.localeCompare(b.name));
+  const roles=[['all','Tất cả'],['ad','Vật Lý (AD)'],['ap','Phép (AP)'],['tank','Đỡ Đòn'],['fighter','Đấu Sĩ']];
+  let h=`<div class="panel" style="padding:10px;margin-bottom:10px">
+    <input id="aq" class="s" value="${artQ.replace(/"/g,'&quot;')}" placeholder="Tìm tên Đồ Tạo Tác hoặc hiệu ứng (vd: tầm đánh, máu, chí mạng)..." oninput="artQ=this.value;advise('aq')" style="margin-bottom:8px">
+    <div class="tabs" style="margin:0">
+      ${roles.map(([k,lb])=>`<button class="${artRoleF==k?'on':''}" onclick="artRoleF='${k}';advise()">${lb}</button>`).join('')}
+    </div>
+  </div>`;
+  h+=`<table class="btbl"><thead><tr><th style="width:44%">Đồ Tạo Tác</th><th>Tướng Cầm Mạnh Nhất</th><th style="width:92px;text-align:center">Kho đồ</th></tr></thead><tbody>`;
+  h+=arts.map(a=>{
+    const has=!!own[a.name];
+    const chs=artifactChamps(a,6);
+    const chHtml=chs.map(c=>`<div style="display:inline-flex;flex-direction:column;align-items:center;width:44px;cursor:pointer" onclick="setFocusChamp('${c.name.replace(/'/g,"\\'")}')" title="${c.name} (${c.cost}💰 · ${c.role||''}) — Bấm xem đồ tối ưu">
+      <img class="iico" style="width:34px;height:34px;border-radius:7px;border-color:${c.cost>=5?'#fbbf24':(c.cost==4?'#c084fc':(c.cost==3?'#38bdf8':'#22c55e'))}" src="${icon(c)}" alt="${c.name}">
+      <span style="font-size:10px;color:#cbd5e1;max-width:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${c.name}</span>
+    </div>`).join('');
+    return `<tr>
+      <td><div style="display:flex;gap:10px;align-items:flex-start">
+        <img class="iico art ${has?'have':''}" style="width:38px;height:38px;border-radius:8px;flex-shrink:0" src="${a.icon}" alt="">
+        <div><div style="font-weight:700;color:${has?'#e9d5ff':'#fff'}">${a.name}</div>
+        ${a.stats?`<div style="font-size:11px;color:#fbbf24">${a.stats}</div>`:''}
+        <div class="mut" style="font-size:11px;line-height:1.35;margin-top:2px">${a.desc}</div></div>
+      </div></td>
+      <td><div class="irow" style="gap:6px">${chHtml}</div></td>
+      <td style="text-align:center"><button class="${has?'on':'pri'}" style="padding:5px 9px;font-size:12px" onclick="toggleArtOwned('${a.name.replace(/'/g,"\\'")}')">${has?'✓ Đang có':'+ Chọn'}</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="3" class="mut" style="text-align:center;padding:16px">Không tìm thấy Đồ Tạo Tác nào</td></tr>';
+  return h+'</tbody></table>';
+}
+
+function renderUnlockGuide(){
+  const q=norm(unlockQ);
+  const list=D.set.champions.filter(c=>c.unlock&&(!q||norm(c.name).includes(q)||norm(c.unlock).includes(q)||c.traits.some(t=>norm(t).includes(q))))
+    .sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name));
+  if(!D.set.champions.some(c=>c.unlock))return '';
+  let h=`<div class="panel" style="margin-top:14px"><h3 style="margin-bottom:8px">🔒 Cẩm nang Mở khóa (${list.length} tướng mùa 19)</h3>
+    <input id="uq" class="s" value="${unlockQ.replace(/"/g,'&quot;')}" placeholder="Tìm tướng cần mở khóa hoặc từ khóa điều kiện..." oninput="unlockQ=this.value;advise('uq')" style="margin-bottom:8px">
+    <table class="btbl"><thead><tr><th style="width:36%">Tướng</th><th>Điều kiện mở khóa</th></tr></thead><tbody>`;
+  h+=list.map(c=>`<tr>
+    <td><div class="cu c${c.cost}" onclick="setFocusChamp('${c.name.replace(/'/g,"\\'")}')" title="Bấm xem đồ tối ưu">
+      <img src="${icon(c)}" alt=""><div><div style="font-weight:700;color:#fff">${c.name} <span class="mut" style="font-size:11px">${c.cost}💰</span></div>
+      <div class="mut" style="font-size:11px">${c.traits.join(', ')}</div></div></div></td>
+    <td style="font-size:13px;color:#e2e8f0">${c.unlock}</td>
+  </tr>`).join('')||'<tr><td colspan="2" class="mut" style="text-align:center;padding:12px">Không tìm thấy</td></tr>';
+  return h+'</tbody></table></div>';
+}
+
+function advise(keepId){
+  const banned=new Set(S.ban||[]);
+  const customTagged=(D.custom||[]).map((c,idx)=>Object.assign({_custom:true,_idx:idx},c));
+  const rawPool=viewF=='meta'?D.comps:(viewF=='custom'?customTagged:[...customTagged,...D.comps]);
+  const pool=viewF=='custom'?rawPool:rawPool.filter(c=>!banned.has(c.name));
+  const mt=myTraits();
+
+  let h=`<div class="mytr">
+    <div class="top">
+      <span class="cnt">⚡ Bàn hiện tại: ${mt.active.length} tộc/hệ kích hoạt</span>
+      <span class="mut">${Object.keys(S.units).length} tướng${S.emb.length?' + '+S.emb.length+' ấn':''}</span>
+    </div>
+    <div class="tbar" style="margin:0">
+      ${mt.active.map(t=>`<span class="tb lv${t.lv}" title="Mốc: ${t.bps.join('/')}"><b>${t.n}</b> ${t.name}</span>`).join('')||'<span class="mut">Chọn tướng bên trái để xem tộc/hệ đang kích</span>'}
+      ${mt.near.slice(0,6).map(t=>`<span class="tb near" title="Thiếu 1 để kích">${t.n}/${t.need} ${t.name}</span>`).join('')}
+    </div>
+  </div>`;
+
+  h+=renderBisBox();
+
+  const artCount=(D.set.items||[]).filter(i=>i.cat=='taotac').length;
+  h+=`<div class="fbar">
+    <button class="${viewF=='all'?'on':''}" onclick="setView('all')">Tất cả (${D.comps.length+customTagged.length})</button>
+    <button class="${viewF=='meta'?'on':''}" onclick="setView('meta')">Meta web (${D.comps.length})</button>
+    <button class="${viewF=='custom'?'on':''}" onclick="setView('custom')">🔓 Mở khóa & Bài tủ (${customTagged.length})</button>
+    <button class="${viewF=='champs'?'on':''}" onclick="setView('champs')">🧰 Đồ theo Tướng (${D.set.champions.length})</button>
+    <button class="${viewF=='arts'?'on':''}" onclick="setView('arts')">⚡ Tạo Tác (${artCount})</button>
+    <button class="pri" onclick="toggleForm()">+ Lưu bàn hiện tại</button>
+    ${banned.size?`<button onclick="unbanAll()" title="Hiện lại các bài đã đánh dấu bị tranh">Hiện lại ${banned.size} bài bị tranh</button>`:''}
+  </div>`;
+
+  if(viewF=='champs'||viewF=='arts'){
+    $('right').innerHTML=h+(viewF=='champs'?renderChampTable():renderArtTable());
+    const fid=keepId===true?'cq':keepId;
+    if(fid){const el=$(fid);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
+    return;
+  }
+
+  h+=`<div class="cform" style="display:${showForm?'block':'none'}">
+    <div style="font-weight:700;margin-bottom:8px;color:var(--sky)">Lưu bàn đang chọn (${Object.keys(S.units).length} tướng · ${mt.active.length} hệ)</div>
+    <input class="s" id="cf_name" placeholder="Tên bài (vd: Mở khóa Smeech - 9 hệ)">
+    <select class="s" id="cf_kind"><option value="unlock">🔓 Bài mở khóa tướng</option><option value="traits">🧩 Bài kích nhiều hệ</option><option value="custom">⭐ Bài tủ cá nhân</option></select>
+    <input class="s" id="cf_cond" placeholder="Điều kiện (vd: Kích 9 tộc hệ cùng lúc)">
+    <input class="s" id="cf_code" placeholder="Mã Team Planner (không bắt buộc — dán mã từ game)">
+    <input class="s" id="cf_note" placeholder="Ghi chú nhanh">
+    <button class="pri" onclick="saveCustom()">Lưu bài</button> <button onclick="toggleForm()">Huỷ</button>
+  </div>`;
+
+  if(!pool.length){
+    $('right').innerHTML=h+'<div class="card">Chưa có đội hình nào trong mục này.</div>';
+    return;
+  }
+
+  const rows=pool.map(scoreComp).sort((a,b)=>b.score-a.score).slice(0,viewF=='custom'?30:8);
+  const mini=(u,c)=>{
+    const ci=info(u), st=S.units[Object.keys(S.units).find(k=>norm(k)==norm(u))]||0;
+    const its=(c.items||{})[u]||[], icons=c.item_icons||{};
+    const itHtml=its.slice(0,3).map(it=>{const ic=itemIcon(it,icons);return ic?`<img src="${ic}" title="${it}" alt="${it}">`:''}).join('');
+    const need3=(c.stars||{})[u]==3;
+    return `<div class="mini ${st?'have':''} ${(c.carry||[]).includes(u)?'carry':''}" style="cursor:pointer" onclick="setFocusChamp('${u.replace(/'/g,"\\'")}')" title="${u}${ci.traits.length?' ('+ci.traits.join(', ')+')':''}${ci.unlock?'\n🔒 Mở khóa: '+ci.unlock:''}${its.length?'\nĐồ: '+its.join(', '):''}">
+      <span class="im" style="background-image:url('${icon(ci)}')"></span>${ci.unlock?'<span class="lk">🔒</span>':''}
+      <div class="its">${itHtml}</div>
+      <div class="unm">${u}${st?' '+'★'.repeat(st):(need3?' ③':'')}</div>
+    </div>`;
+  };
+
+  h+=rows.map((r,i)=>{
+    const trs=compTraits(r.c);
+    const trHtml=trs.length
+      ? `<div class="tbar"><span class="badge" style="margin:0;color:var(--sky);font-weight:700">⚡ ${trs.length} hệ</span>${trs.map(t=>`<span class="tb lv${t.lv}" title="Mốc: ${t.bps.join('/')}"><b>${t.n}</b> ${t.name}</span>`).join('')}</div>`
+      : '';
+    const condHtml=r.c.condition?`<div class="cond">🔓 ${r.c.condition}</div>`:'';
+    const noteHtml=r.c.note?`<div class="note">${r.c.note}</div>`:'';
+    const delBtn=r.c._custom?`<button style="font-size:11px;padding:3px 8px;margin-left:6px" class="danger" onclick="delCustom(${r.c._idx})">Xoá</button>`:'';
+    const teamCode=r.c.code||buildCode(r.c.units);
+    const copyVal=teamCode||r.c.units.join(', ');
+    const copyLbl=teamCode?'📋 Copy mã':'📋 Copy tướng';
+    const copyTip=teamCode?'Copy mã Team Planner dán thẳng vào game TFT':'Copy danh sách tên tướng';
+    const copyBtn=`<button style="font-size:12px;padding:4px 10px" title="${copyTip}" onclick="copyCode('${copyVal.replace(/'/g,"\\'")}',this)">${copyLbl}</button>`;
+    const banBtn=r.c._custom?'':`<button style="font-size:12px;padding:4px 8px" class="danger" title="Đánh dấu bài này bị tranh (ẩn tạm trong ván)" onclick="banComp('${r.c.name.replace(/'/g,"\\'")}')">🚫</button>`;
+    return `<div class="card ${r.c._custom?'unlock':(i?'':'first')}">
+      <div class="hd">
+        <div>
+          <span class="tier t${r.c.tier}">${r.c.tier}</span>
+          <span class="cname">${r.c.name}</span>
+          ${(r.c.tags||[]).map(t=>`<span class="badge">${t}</span>`).join('')}
+          <span class="badge">${r.c.source||'tay'}</span>${delBtn}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">${copyBtn}${banBtn}<div class="pct">${r.pct}%</div></div>
+      </div>
+      ${condHtml}
+      ${trHtml}
+      <div class="row">${r.c.units.map(u=>mini(u,r.c)).join('')}</div>
+      ${compGear(r.c,r.artMatches)}
+      ${noteHtml}
+      <div class="foot">Có <b>${r.have.length}/${r.c.units.length}</b> · Thiếu: ${r.miss.join(', ')||'Đủ bài!'}${r.c.augments&&r.c.augments.length?' · Lõi: '+r.c.augments.join(', '):''}</div>
+    </div>`;
+  }).join('');
+
+  if(viewF=='custom')h+=renderUnlockGuide();
+  $('right').innerHTML=h;
+  if(keepId&&typeof keepId=='string'){const el=$(keepId);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
+}
+
+document.addEventListener('keydown',ev=>{
+  if(ev.key=='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ev.preventDefault();$('q').focus();$('q').select();}
+  else if(ev.key=='Escape'&&document.activeElement==$('q')){$('q').value='';renderPicker();}
+});
+
+init();
+</script></body></html>

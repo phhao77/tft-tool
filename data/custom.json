@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Mở khóa Smeech — Form mới Lv8 (9 hệ)",
+    "kind": "unlock",
+    "condition": "Kích 9 tộc/hệ ngay ở cấp 8 để mở khóa Smeech (không cần ấn)",
+    "tier": "S",
+    "units": ["Garen", "K'Sante", "Swain", "Galio", "Leona", "Lucian", "Mel", "Ahri"],
+    "carry": ["Mel", "Ahri"],
+    "items": {},
+    "tags": ["Mở khóa", "Cấp 8", "9 hệ"],
+    "source": "bài tủ",
+    "note": "Form Hari TFT: đủ 9 hệ ở Lv8 (Synthwave, R&B, Heartsteel, Jazz, K/DA, Biên Đạo, Vệ Sĩ, Pháp Sư, Hát Chính). Lên 9 kẹp thêm Smeech kích 3 Jazz."
+  },
+  {
+    "name": "Smeech Jazz — Form hoàn thiện Lv9",
+    "kind": "unlock",
+    "condition": "Hoàn thiện từ form mở Smeech Lv8, lên 9 kẹp Smeech kích 3 Jazz (9 hệ)",
+    "tier": "S",
+    "units": ["Garen", "K'Sante", "Swain", "Galio", "Leona", "Lucian", "Mel", "Ahri", "Smeech"],
+    "carry": ["Smeech", "Mel", "Ahri"],
+    "items": {},
+    "tags": ["Mở khóa", "Cấp 9", "9 hệ"],
+    "source": "bài tủ",
+    "note": "Form hoàn thiện ở Lv9 sau khi đã mở được Smeech."
+  },
+  {
+    "name": "Mở khóa Locke (9 hệ)",
+    "kind": "unlock",
+    "condition": "Kích 9 tộc/hệ để mở khóa Locke",
+    "tier": "S",
+    "units": ["Olaf", "Yorick", "Kayle", "Vayne", "Swain", "Bard", "Galio", "Vladimir", "Samira"],
+    "carry": ["Vayne", "Samira"],
+    "items": {},
+    "tags": ["Mở khóa", "Cấp 9", "9 hệ"],
+    "source": "bài tủ",
+    "note": "Kích 9 hệ: 3 Pentakill, 3 Rock, 2 Dũng Sĩ, 2 Tốc Kích, 2 Xạ Thuật Sư, 2 Pháp Sư, 2 Hát Chính, 2 Jazz, 2 Cổ Điển."
+  },
+  {
+    "name": "Mở khóa Smeech — Form 1 (Lillia / Jinx)",
+    "kind": "unlock",
+    "condition": "Form kích nhiều hệ ở Lv8 (8 hệ) để mở Smeech",
+    "tier": "A",
+    "units": ["Lillia", "Lucian", "Ezreal", "Galio", "Leona", "Swain", "Jinx", "Vladimir"],
+    "carry": ["Jinx", "Ezreal"],
+    "items": {},
+    "tags": ["Mở khóa", "Cấp 8", "8 hệ"],
+    "source": "bài tủ",
+    "note": "Form 8 tướng kích 8 hệ (K/DA, Vệ Sĩ, Jazz, Hitmaker, Encore, Heartsteel, Hát Chính, Pháp Sư). Thêm 1 ấn hoặc lên 9 kẹp tướng tộc đơn để đủ 9 hệ."
+  },
+  {
+    "name": "Mở khóa Smeech — Form 3 (Shyvana / Annie)",
+    "kind": "unlock",
+    "condition": "Form kích nhiều hệ ở Lv8 (8 hệ) để mở Smeech",
+    "tier": "A",
+    "units": ["Galio", "Shyvana", "Ezreal", "Lucian", "Jinx", "Annie", "Vladimir", "Yorick"],
+    "carry": ["Jinx", "Annie"],
+    "items": {},
+    "tags": ["Mở khóa", "Cấp 8", "8 hệ"],
+    "source": "bài tủ",
+    "note": "Form 8 tướng kích 8 hệ (3 Ionic Spark, Jazz, Hát Chính, Heartsteel, Encore, Hitmaker, Pháp Sư, Dũng Sĩ). Thêm 1 ấn hoặc lên 9 kẹp tướng tộc đơn để đủ 9 hệ."
+  }
+]
